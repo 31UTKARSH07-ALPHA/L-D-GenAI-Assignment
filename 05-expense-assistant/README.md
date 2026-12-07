@@ -108,6 +108,16 @@ Reference values, unknown category, proposed purchase, edge cases (empty data, o
 immutability/validation, tool schemas, a multi-tool agent run with logged executions, add_expense
 authorization, and API 400 / 200 / 502.
 
+## Live test results
+
+Recorded with `gemini-2.5-flash` on a free-tier key (`SMOKE_DELAY=22 ./scripts/smoke.sh`):
+
+- [`test-results/smoke-output.txt`](test-results/smoke-output.txt) — every reference value matched (INR 13,500 total, food INR 2,200, shopping highest, INR 6,500 remaining, INR 8,000 purchase exceeds by INR 1,500, rent → no recorded category); bonus add_expense was DENIED without authorization and applied with it (food then INR 2,700). The server log shows each tool call with its JavaScript result.
+- [`test-results/server-log.txt`](test-results/server-log.txt) — server terminal log for the same run.
+
+Free-tier Gemini keys allow ~15 requests/minute; set `SMOKE_DELAY` (seconds between requests) to avoid
+`429` rate-limit errors, which the API correctly reports as `502`.
+
 ## Screenshots
 
 Add screenshots of responses and `[tool]` logs to `screenshots/` (no API keys visible).

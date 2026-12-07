@@ -1,0 +1,48 @@
+=== How much have I spent?
+{"response":"You have spent a total of INR 13,500 across 10 transactions this month."}
+HTTP 200
+
+=== How much did I spend on food?
+{"response":"You spent INR 2,200 on food across 3 transactions."}
+HTTP 200
+
+=== Which category is highest?
+{"response":"Your highest spending category is shopping, with a total of INR 5,500, which accounts for 40.7% of your total expenditure of INR 13,500."}
+HTTP 200
+
+=== How much budget remains?
+{"response":"You have INR 6,500 remaining out of your total monthly budget of INR 20,000. You have spent INR 13,500 so far, which is 67.5% of your budget."}
+HTTP 200
+
+=== Can I spend another INR 8,000?
+{"response":"You cannot spend another INR 8,000 because your remaining budget is INR 6,500. This proposed purchase would exceed your monthly budget by INR 1,500."}
+HTTP 200
+
+=== How can I reduce expenses?
+{"response":"Your total spending is INR 13,500, with your highest expenditure in shopping at INR 5,500, which makes up 40.7% of your budget. Entertainment and food follow at INR 2,200 each (16.3% each). To reduce expenses, consider cutting back on discretionary spending in your top categories like shopping and entertainment, while keeping essential costs like utilities (INR 1,800) intact."}
+HTTP 200
+
+=== How much did I spend on rent?
+{"response":"No expenses are recorded under rent. The recorded categories are food, travel, shopping, entertainment, and utilities."}
+HTTP 200
+
+=== Where am I spending the most money and how much budget is left?
+{"response":"You are spending the most money on shopping, with a total of INR 5,500 (40.7% of your total spend). You have INR 6,500 remaining in your budget, having used 67.5% of your total budget of INR 20,000."}
+HTTP 200
+
+=== Empty prompt (expect 400)
+{"error":"Invalid request","details":["prompt: prompt must not be empty"]}
+HTTP 400
+
+=== Bonus: add expense WITHOUT authorization (not applied)
+{"response":"The expense of INR 500 for food was NOT made because changes are not currently authorized. Please authorize changes if you would like to proceed with adding this expense."}
+HTTP 200
+
+=== Bonus: add expense WITH authorization
+{"response":"I have successfully recorded an expense of INR 500 for food. Please note that this data is stored in-memory only and resets when the server restarts."}
+HTTP 200
+
+=== How much did I spend on food?
+{"response":"You spent INR 2,700 on food across 4 transactions."}
+HTTP 200
+
