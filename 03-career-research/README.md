@@ -21,6 +21,9 @@ POST /career/analyze ──► Zod validation ──► createAgent (Gemini + Ta
 - Search results and the student profile are treated as untrusted data.
 - Every real tool execution is logged (`[tool:start] tavily_search input=...`) plus a full trace
   (`user → tool_call → tool result → final answer`). A warning is logged if the agent skipped search.
+- Every URL in the final answer is checked in code against the URLs actually returned by Tavily in the
+  same run (`src/urlCheck.js`) and logged, e.g. `[verify] 5/5 cited URLs were found in search results`;
+  any link that was not retrieved is logged as `NOT in search results`.
 - Only the final AI text is returned — never the message array or raw tool output.
 - **Bonus:** optional `weeksAvailable` (1–52) adapts the roadmap length (default 4 weeks).
 
@@ -109,6 +112,22 @@ Verify tool execution in the server terminal, e.g.:
 The real `createAgent` loop runs with a scripted chat model and a fake `tavily_search` tool:
 the tool is actually executed and logged, its result reaches the model, a search error is passed
 through for disclosure, and the API returns 400 / 200 / 502 correctly.
+
+## Live test results
+
+Recorded with `gemini-2.5-flash` on a free-tier key (`SMOKE_DELAY=25 ./scripts/smoke.sh`):
+
+- [`test-results/smoke-output.txt`](test-results/smoke-output.txt) — all 7 acceptance requests
+  (6 × HTTP 200 with all six sections, 1 × HTTP 400 for the missing role; the bonus request produced an 8-week roadmap).
+- [`test-results/server-log.txt`](test-results/server-log.txt) — actual Tavily executions and traces;
+  35/35 cited URLs verified against search results.
+- [`test-results/search-failure-output.txt`](test-results/search-failure-output.txt) and
+  [`test-results/search-failure-server-log.txt`](test-results/search-failure-server-log.txt) — run with an
+  invalid Tavily key: the tool returned `401`, and the agent disclosed that requirements could not be verified
+  and listed no sources.
+
+Free-tier Gemini keys allow ~15 requests/minute and each agent request makes several model calls, so use
+`SMOKE_DELAY=20` (seconds between requests) to avoid `429` → `502` responses.
 
 ## Screenshots
 

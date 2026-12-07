@@ -1,0 +1,63 @@
+Career Research Assistant listening on http://localhost:3003
+Model: gemini-2.5-flash | Gemini key loaded: yes | Tavily key loaded: yes
+[tool:start] TavilySearch input={"query":"backend developer fresher job requirements India 2026 skills"}
+Response {
+  status: 401,
+  statusText: 'Unauthorized',
+  headers: Headers {
+    'content-type': 'application/json',
+    'content-length': '64',
+    connection: 'keep-alive',
+    date: 'Mon, 07 Dec 2026 08:16:35 GMT',
+    'content-security-policy': "default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self';base-uri 'self';form-action 'self'; require-trusted-types-for 'script'; upgrade-insecure-requests;",
+    'x-cache': 'Error from cloudfront',
+    via: '1.1 e0dc64849899ac3759179b6a24e9bc34.cloudfront.net (CloudFront)',
+    'x-amz-cf-pop': 'BOM78-P10',
+    'alt-svc': 'h3=":443"; ma=86400',
+    'x-amz-cf-id': 'TUDQDDQ71p_Dy28yaymhoq2CqM9DolYGnnKiYqBj_ZW3U8Pe4INH4g=='
+  },
+  body: ReadableStream { locked: false, state: 'readable', supportsBYOB: true },
+  bodyUsed: false,
+  ok: false,
+  redirected: false,
+  type: 'basic',
+  url: 'https://api.tavily.com/search'
+}
+[tool:end]   output={"error":"Error 401: Unauthorized: missing or invalid API key."}
+[tool:start] TavilySearch input={"query":"Node js backend developer fresher skills India job openings"}
+Response {
+  status: 401,
+  statusText: 'Unauthorized',
+  headers: Headers {
+    'content-type': 'application/json',
+    'content-length': '64',
+    connection: 'keep-alive',
+    date: 'Mon, 07 Dec 2026 08:16:36 GMT',
+    'content-security-policy': "default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self';base-uri 'self';form-action 'self'; require-trusted-types-for 'script'; upgrade-insecure-requests;",
+    'x-cache': 'Error from cloudfront',
+    via: '1.1 e0dc64849899ac3759179b6a24e9bc34.cloudfront.net (CloudFront)',
+    'x-amz-cf-pop': 'BOM78-P10',
+    'alt-svc': 'h3=":443"; ma=86400',
+    'x-amz-cf-id': 'HtzBqEuTKPhYdke3Ydvi_axXEQGUOTV_lY1QqIx5pt4puLrEwKLXAQ=='
+  },
+  body: ReadableStream { locked: false, state: 'readable', supportsBYOB: true },
+  bodyUsed: false,
+  ok: false,
+  redirected: false,
+  type: 'basic',
+  url: 'https://api.tavily.com/search'
+}
+[tool:end]   output={"error":"Error 401: Unauthorized: missing or invalid API key."}
+[trace] ---------------------------------------------
+[trace] human: Analyse my readiness for this role and build a 4-week learning roadmap.
+
+<student_profile>
+Target ro…
+[trace] ai -> tool_call tavily_search({"query":"backend developer fresher job requirements India 2026 skills"})
+[trace] tool <- tavily_search {"error":"Error 401: Unauthorized: missing or invalid API key."}
+[trace] ai -> tool_call tavily_search({"query":"Node js backend developer fresher skills India job openings"})
+[trace] tool <- tavily_search {"error":"Error 401: Unauthorized: missing or invalid API key."}
+[trace] ai: 1. Current market requirements (from search)
+Current market requirements could not be verified becau…
+[trace] ---------------------------------------------
+[verify] 0/0 cited URLs were found in search results
