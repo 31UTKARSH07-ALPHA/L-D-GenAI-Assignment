@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
+# Usage: [SMOKE_DELAY=<seconds>] ./scripts/smoke.sh
 # Fires the assignment's acceptance-test prompts at a running server (npm start).
 # Watch the server terminal for "[tool] ..." lines proving tool execution.
 BASE="${BASE_URL:-http://localhost:3005}"
 req() {
+  sleep "${SMOKE_DELAY:-0}"  # pace requests, e.g. SMOKE_DELAY=20 for free-tier rate limits
   echo "=== $1"
   curl -s -w '\nHTTP %{http_code}\n\n' -X POST "$BASE/expenses/chat" -H 'Content-Type: application/json' -d "$2"
 }
