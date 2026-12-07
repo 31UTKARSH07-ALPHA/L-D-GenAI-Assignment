@@ -112,4 +112,18 @@ Free-tier Gemini keys allow ~15 requests/minute; set `SMOKE_DELAY` (seconds betw
 
 ## Screenshots
 
-Add screenshots of responses and tool logs to `screenshots/` (no API keys visible).
+Captured from a real Terminal session against the running server (`npm start`) with a live Gemini key.
+Each image shows the request, the HTTP status and the response; `server-*` images show the server
+terminal with actual tool-execution logs. No API keys are visible.
+
+- [`01-macbook-price.png`](screenshots/01-macbook-price.png)
+- [`02-laptops-under-60000.png`](screenshots/02-laptops-under-60000.png)
+- [`03-dell-out-of-stock.png`](screenshots/03-dell-out-of-stock.png)
+- [`04-recommend-16gb-asus.png`](screenshots/04-recommend-16gb-asus.png)
+- [`05-compare-online-prices.png`](screenshots/05-compare-online-prices.png)
+- [`06-server-tool-logs-comparison.png`](screenshots/06-server-tool-logs-comparison.png)
+- [`07-laptop-plus-accessories-bundle.png`](screenshots/07-laptop-plus-accessories-bundle.png)
+- [`08-server-tool-logs-bundle.png`](screenshots/08-server-tool-logs-bundle.png)
+- [`09-operating-system-direct.png`](screenshots/09-operating-system-direct.png)
+- [`10-empty-prompt-400.png`](screenshots/10-empty-prompt-400.png)
+- [`11-server-tool-logs-direct-answer.png`](screenshots/11-server-tool-logs-direct-answer.png)
