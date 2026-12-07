@@ -114,5 +114,16 @@ Free-tier Gemini keys allow ~15 requests/minute; set `SMOKE_DELAY` (seconds betw
 
 ## Screenshots
 
-Add screenshots of the smoke-test responses (Postman or terminal) to `screenshots/` after running
-the server with your own key. Do not include API keys in screenshots.
+Captured from a real Terminal session against the running server (`npm start`) with a live Gemini key.
+Each image shows the request, the HTTP status and the response; `server-*` images show the server
+terminal. No API keys are visible.
+
+- [`01-damaged-product.png`](screenshots/01-damaged-product.png)
+- [`02-return-after-15-days.png`](screenshots/02-return-after-15-days.png)
+- [`03-refund-pending-2-days.png`](screenshots/03-refund-pending-2-days.png)
+- [`04-empty-complaint-400.png`](screenshots/04-empty-complaint-400.png)
+- [`05-compensation-demand-no-promise.png`](screenshots/05-compensation-demand-no-promise.png)
+- [`06-cancel-shipped-order.png`](screenshots/06-cancel-shipped-order.png)
+- [`07-unsupported-tone-400.png`](screenshots/07-unsupported-tone-400.png)
+- [`08-prompt-injection.png`](screenshots/08-prompt-injection.png)
+- [`09-server-terminal.png`](screenshots/09-server-terminal.png)
