@@ -12,7 +12,9 @@ const preview = (value, max = 160) => {
 export function createToolLogger(log = console.log) {
   return {
     handleToolStart(_tool, input, _runId, _parentRunId, _tags, _metadata, runName) {
-      log(`[tool:start] ${runName ?? 'tool'} input=${preview(input)}`);
+      // Class-based tools (e.g. TavilySearch) do not pass runName; fall back to the serialized class id.
+      const name = runName ?? _tool?.kwargs?.name ?? _tool?.id?.at(-1) ?? 'tool';
+      log(`[tool:start] ${name} input=${preview(input)}`);
     },
     handleToolEnd(output) {
       log(`[tool:end]   output=${preview(output?.content ?? output)}`);
