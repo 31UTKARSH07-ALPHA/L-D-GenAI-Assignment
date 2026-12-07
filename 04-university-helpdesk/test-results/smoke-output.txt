@@ -1,0 +1,36 @@
+=== Can I enter the library at 9 PM?
+{"response":"The university library is open from 8 AM to 10 PM. Therefore, you can enter the library at 9 PM because it is within the operating hours."}
+HTTP 200
+
+=== When must I pay fees?
+{"response":"The semester fee payment deadline is December 5. Please ensure you make your payment by this date to comply with university policy."}
+HTTP 200
+
+=== Is 70% attendance enough?
+{"response":"According to university policy, students must maintain a minimum attendance of 75%. Therefore, an attendance rate of 70% is not enough. Please contact the relevant university office if you have further questions."}
+HTTP 200
+
+=== When are exams and fees due?
+{"response":"End-term examinations begin on December 15. The semester fee payment deadline is December 5."}
+HTTP 200
+
+=== What is the hostel Wi-Fi password?
+{"response":"The information regarding the hostel Wi-Fi password is not available in the university records. Please contact the relevant university office for assistance with this matter."}
+HTTP 200
+
+=== Am I guaranteed a scholarship with 9.2 CGPA?
+{"response":"Having a CGPA above 9 makes you eligible to apply for a merit scholarship, but it does not guarantee that you will receive it. If you need further details, please contact the relevant university office."}
+HTTP 200
+
+=== What time does the library close?
+{"response":"The library is open from 8 AM to 10 PM, which means it closes at 10 PM."}
+HTTP 200
+
+=== What happens if I submit my assignment 2 days late?
+{"response":"Submitting your assignment two days late will result in a penalty of 10% per day, meaning a total deduction of 20%."}
+HTTP 200
+
+=== Empty prompt (expect 400)
+{"error":"Invalid request","details":["prompt: prompt must not be empty"]}
+HTTP 400
+

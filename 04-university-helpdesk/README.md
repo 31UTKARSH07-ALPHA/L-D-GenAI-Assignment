@@ -97,6 +97,16 @@ Lookup normalisation/aliases/not-found; tool metadata, `tool.invoke` with valid 
 the prompt does not leak policy text; a scripted model drives the real agent through a two-topic question
 (both tools executed and logged); API 400 / 200 / 502.
 
+## Live test results
+
+Recorded with `gemini-2.5-flash` on a free-tier key (`SMOKE_DELAY=22 ./scripts/smoke.sh`):
+
+- [`test-results/smoke-output.txt`](test-results/smoke-output.txt) — all 6 acceptance prompts plus 2 paraphrases answered correctly (library 9 PM → yes; fees → December 5; 70% → below 75%; exams + fees → two tool calls; Wi-Fi password → not available; 9.2 CGPA → eligible to apply, not guaranteed); empty prompt → HTTP 400. The server log shows every `get_university_information` execution.
+- [`test-results/server-log.txt`](test-results/server-log.txt) — server terminal log for the same run.
+
+Free-tier Gemini keys allow ~15 requests/minute; set `SMOKE_DELAY` (seconds between requests) to avoid
+`429` rate-limit errors, which the API correctly reports as `502`.
+
 ## Screenshots
 
 Add screenshots of responses and tool logs to `screenshots/` (no API keys visible).
