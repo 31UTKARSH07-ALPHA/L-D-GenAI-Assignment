@@ -109,4 +109,17 @@ Free-tier Gemini keys allow ~15 requests/minute; set `SMOKE_DELAY` (seconds betw
 
 ## Screenshots
 
-Add screenshots of responses and tool logs to `screenshots/` (no API keys visible).
+Captured from a real Terminal session against the running server (`npm start`) with a live Gemini key.
+Each image shows the request, the HTTP status and the response; `server-*` images show the server
+terminal with actual tool-execution logs. No API keys are visible.
+
+- [`01-library-9pm.png`](screenshots/01-library-9pm.png)
+- [`02-fees-deadline.png`](screenshots/02-fees-deadline.png)
+- [`03-attendance-70.png`](screenshots/03-attendance-70.png)
+- [`04-exams-and-fees-multi-topic.png`](screenshots/04-exams-and-fees-multi-topic.png)
+- [`05-server-tool-logs-multi-topic.png`](screenshots/05-server-tool-logs-multi-topic.png)
+- [`06-hostel-wifi-not-available.png`](screenshots/06-hostel-wifi-not-available.png)
+- [`07-scholarship-not-guaranteed.png`](screenshots/07-scholarship-not-guaranteed.png)
+- [`08-paraphrase-library-close.png`](screenshots/08-paraphrase-library-close.png)
+- [`09-empty-prompt-400.png`](screenshots/09-empty-prompt-400.png)
+- [`10-server-tool-logs-all.png`](screenshots/10-server-tool-logs-all.png)
