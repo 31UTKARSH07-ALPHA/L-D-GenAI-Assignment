@@ -1,4 +1,5 @@
-import { createToolLogger, extractFinalText, logTrace, toolCallsIn } from './agentUtils.js';
+import { createToolLogger, extractFinalText, logTrace, messageText, toolCallsIn } from './agentUtils.js';
+import { verifyCitedUrls } from './urlCheck.js';
 import { UpstreamError } from './errors.js';
 
 export function createShoppingService({ agent, log = console.log }) {
@@ -24,6 +25,14 @@ export function createShoppingService({ agent, log = console.log }) {
 
       const text = extractFinalText(messages);
       if (!text) throw new UpstreamError('Shopping agent returned an empty answer');
+
+      // Code-level check that external links in the answer were actually retrieved by Tavily.
+      const toolResults = messages
+        .filter((m) => (typeof m.getType === 'function' ? m.getType() : m.type) === 'tool')
+        .map((m) => messageText(m) || JSON.stringify(m.content));
+      const check = verifyCitedUrls(text, toolResults);
+      if (check.cited) log(`[verify] ${check.verified}/${check.cited} cited URLs were found in search results`);
+      if (check.unverified.length) log(`[verify] NOT in search results: ${check.unverified.join(', ')}`);
       return text;
     },
   };
