@@ -120,4 +120,20 @@ Free-tier Gemini keys allow ~15 requests/minute; set `SMOKE_DELAY` (seconds betw
 
 ## Screenshots
 
-Add screenshots of responses and `[tool]` logs to `screenshots/` (no API keys visible).
+Captured from a real Terminal session against the running server (`npm start`) with a live Gemini key.
+Each image shows the request, the HTTP status and the response; `server-*` images show the server
+terminal with actual tool-execution logs. No API keys are visible.
+
+- [`01-total-spent.png`](screenshots/01-total-spent.png)
+- [`02-food-spend.png`](screenshots/02-food-spend.png)
+- [`03-highest-category.png`](screenshots/03-highest-category.png)
+- [`04-budget-remaining.png`](screenshots/04-budget-remaining.png)
+- [`05-extra-8000-exceeds.png`](screenshots/05-extra-8000-exceeds.png)
+- [`06-server-tool-logs-proposed-amount.png`](screenshots/06-server-tool-logs-proposed-amount.png)
+- [`07-reduce-expenses.png`](screenshots/07-reduce-expenses.png)
+- [`08-rent-not-recorded.png`](screenshots/08-rent-not-recorded.png)
+- [`09-combined-multi-tool.png`](screenshots/09-combined-multi-tool.png)
+- [`10-empty-prompt-400.png`](screenshots/10-empty-prompt-400.png)
+- [`11-bonus-add-expense-denied.png`](screenshots/11-bonus-add-expense-denied.png)
+- [`12-bonus-add-expense-authorized.png`](screenshots/12-bonus-add-expense-authorized.png)
+- [`13-server-tool-logs-all.png`](screenshots/13-server-tool-logs-all.png)
