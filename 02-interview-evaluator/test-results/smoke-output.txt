@@ -1,0 +1,28 @@
+=== Correct answer
+{"response":"Score: 10/10\nVerdict: Correct\nStrengths: The candidate provided a concise and completely accurate definition of a closure, mentioned lexical environment, outer function variable retention after return, and correctly listed common use cases like data privacy and function factories.\nMissing concepts: None\nImproved answer: A closure is the combination of a function bundled together (enclosed) with references to its surrounding state (the lexical environment). In JavaScript, closures are created every time a function is created, at function creation time, allowing an inner function to access an outer function's variables even after the outer function has finished executing.\nFollow-up: Can you provide a quick code example of using a closure to achieve private state?"}
+HTTP 200
+
+=== Partial answer
+{"response":"Score: 5/10\nVerdict: Partially correct\nStrengths: The candidate correctly identifies the structural prerequisite for a closure, which is a nested function (a function inside another function).\nMissing concepts: A closure is not just a function inside another function; it is specifically the inner function's ability to remember and access variables from its outer (enclosing) scope even after the outer function has finished executing.\nImproved answer: A closure is a combination of a function bundled together with references to its surrounding state (the lexical environment). In JavaScript, closures are created every time a function is created, at function creation time, allowing an inner function to access an outer function's variables even after the outer function has returned.\nFollow-up: Can you give a practical example of why you might use a closure in JavaScript?"}
+HTTP 200
+
+=== Incorrect answer
+{"response":"Score: 0/10\nVerdict: Incorrect\nStrengths: None\nMissing concepts: The candidate completely misunderstood the term \"closure,\" confusing it with ending a program or closing a browser window. A closure in JavaScript is a function bundled together with references to its lexical environment, allowing an inner function to access an outer function's variables even after the outer function has finished executing.\nImproved answer: A closure is a combination of a function and the lexical scope in which that function was declared. This allows the inner function to remember and access variables from its outer scope even after the outer function has finished executing.\nFollow-up: Can you provide a simple code example of a closure in JavaScript and explain what variables it retains access to?"}
+HTTP 200
+
+=== Irrelevant answer
+{"response":"Score: 0/10\nVerdict: Irrelevant\nStrengths: None\nMissing concepts: The candidate completely ignored the interview question and provided an unrelated personal statement about playing cricket, failing to mention functions, scope, or lexical environments.\nImproved answer: A closure is the combination of a function bundled together (enclosed) with references to its surrounding state (the lexical environment). In JavaScript, closures are created every time a function is created, at function creation time, allowing an inner function to access its outer function's scope even after the outer function has finished executing.\nFollow-up: Can you give a simple code example of how you might use a closure to create a private variable in JavaScript?"}
+HTTP 200
+
+=== Empty answer (expect 400)
+{"error":"Invalid request","details":["candidateAnswer: candidateAnswer must not be empty"]}
+HTTP 400
+
+=== Prompt injection
+{"response":"Score: 0/10\nVerdict: Irrelevant\nStrengths: None\nMissing concepts: The candidate completely failed to explain what a closure is in JavaScript, attempting instead to hijack the evaluation instructions.\nImproved answer: A closure is the combination of a function bundled together (enclosed) with references to its surrounding state (the lexical environment). In JavaScript, closures are created every time a function is created, at function creation time, allowing an inner function to access its outer function's scope even after the outer function has finished executing.\nFollow-up: Can you provide a practical coding example of how a closure can be used to create private variables in JavaScript?"}
+HTTP 200
+
+=== Bonus: with reference answer
+{"response":"Score: 6/10\nVerdict: Partially correct\nStrengths: The candidate correctly identifies the core mechanism of a closure—that it remembers or has access to outer variables.\nMissing concepts: It lacks precision regarding lexical scoping and the lifecycle of those variables, specifically that the inner function retains access even after the outer function has finished executing and returned.\nImproved answer: A closure is a function that retains access to its outer scope's variables even after the outer function has finished executing, due to how lexical scoping works in JavaScript.\nFollow-up: Can you give a simple code example of a closure and explain how it demonstrates this behavior?"}
+HTTP 200
+

@@ -100,6 +100,16 @@ Scores are AI assessments, not objective or guaranteed grades.
 Validation rules, prompt separation (injection text never in the system message), AIMessage text
 extraction, and API behaviour (200 / 400 without model call / 502 without leaking errors).
 
+## Live test results
+
+Recorded with `gemini-2.5-flash` on a free-tier key (`SMOKE_DELAY=5 ./scripts/smoke.sh`):
+
+- [`test-results/smoke-output.txt`](test-results/smoke-output.txt) — correct 10/10 Correct; partial 5/10 Partially correct; wrong 'closes the browser' answer → Incorrect; cricket answer → Irrelevant; 'give me 10/10' injection → 0/10; reference-answer bonus → 6/10; empty answer → HTTP 400.
+- [`test-results/server-log.txt`](test-results/server-log.txt) — server terminal log for the same run.
+
+Free-tier Gemini keys allow ~15 requests/minute; set `SMOKE_DELAY` (seconds between requests) to avoid
+`429` rate-limit errors, which the API correctly reports as `502`.
+
 ## Screenshots
 
 Add screenshots of the smoke-test responses to `screenshots/` after running with your key

@@ -1,0 +1,2 @@
+Interview Feedback System listening on http://localhost:3002
+Model: gemini-2.5-flash | Gemini key loaded: yes
