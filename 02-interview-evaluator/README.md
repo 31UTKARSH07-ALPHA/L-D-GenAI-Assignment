@@ -112,5 +112,15 @@ Free-tier Gemini keys allow ~15 requests/minute; set `SMOKE_DELAY` (seconds betw
 
 ## Screenshots
 
-Add screenshots of the smoke-test responses to `screenshots/` after running with your key
-(no secrets in screenshots).
+Captured from a real Terminal session against the running server (`npm start`) with a live Gemini key.
+Each image shows the request, the HTTP status and the response; `server-*` images show the server
+terminal. No API keys are visible.
+
+- [`01-correct-answer.png`](screenshots/01-correct-answer.png)
+- [`02-partial-answer.png`](screenshots/02-partial-answer.png)
+- [`03-incorrect-answer.png`](screenshots/03-incorrect-answer.png)
+- [`04-irrelevant-answer.png`](screenshots/04-irrelevant-answer.png)
+- [`05-empty-answer-400.png`](screenshots/05-empty-answer-400.png)
+- [`06-prompt-injection.png`](screenshots/06-prompt-injection.png)
+- [`07-bonus-reference-answer.png`](screenshots/07-bonus-reference-answer.png)
+- [`08-server-terminal.png`](screenshots/08-server-terminal.png)
