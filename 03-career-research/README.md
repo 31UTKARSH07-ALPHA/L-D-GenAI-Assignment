@@ -1,0 +1,116 @@
+# Assignment 03 — AI Career Research Assistant
+
+A search-enabled agent that researches **current job requirements** for a target role and location
+with **Tavily**, compares them with a student's skills, and returns a grounded report with a learning
+roadmap — built with LangChain `createAgent()`, Gemini (`ChatGoogle`) and Express.
+
+## How it works
+
+```
+POST /career/analyze ──► Zod validation ──► createAgent (Gemini + TavilySearch)
+                                              │  model requests tavily_search(query)
+                                              │  runtime executes the search, returns results
+                                              │  model synthesises (may search 2-3 times)
+                                              ▼
+                              final AI message text only ──► { "response": "..." }
+```
+
+- Model, Tavily tool and agent are created **once** at startup and reused.
+- The system prompt requires search **before** any market claim, URLs only from tool results,
+  separation of evidence vs recommendations, and a disclosure if search fails or evidence is thin.
+- Search results and the student profile are treated as untrusted data.
+- Every real tool execution is logged (`[tool:start] tavily_search input=...`) plus a full trace
+  (`user → tool_call → tool result → final answer`). A warning is logged if the agent skipped search.
+- Only the final AI text is returned — never the message array or raw tool output.
+- **Bonus:** optional `weeksAvailable` (1–52) adapts the roadmap length (default 4 weeks).
+
+## Project structure
+
+```
+src/
+  config.js        env loading (GOOGLE_API_KEY, GEMINI_MODEL, TAVILY_API_KEY, PORT)
+  llm.js           reusable ChatGoogle model
+  searchTool.js    TavilySearch (maxResults 5, topic general, searchDepth basic)
+  prompt.js        agent instructions + profile -> user message
+  agent.js         createAgent({ model, tools, systemPrompt })
+  agentUtils.js    tool logger callback, trace logging, final-text extraction
+  careerService.js agent.invoke + extraction + 502 errors
+  validation.js    Zod schema (currentSkills must be string[]; [] allowed)
+  app.js / server.js
+test/              offline tests: real createAgent loop driven by a scripted model
+scripts/smoke.sh   acceptance-test requests
+```
+
+## Setup and run
+
+```bash
+npm install
+cp .env.example .env     # add GOOGLE_API_KEY, GEMINI_MODEL, TAVILY_API_KEY
+npm start                # http://localhost:3003
+npm test                 # offline, no keys needed
+./scripts/smoke.sh       # watch the server terminal for tool logs
+```
+
+## API
+
+### `POST /career/analyze`
+
+| Field | Type | Rules |
+| --- | --- | --- |
+| `targetRole` | string | required, non-blank |
+| `currentSkills` | string[] | required array of non-blank strings; `[]` allowed (beginner); duplicates removed |
+| `experienceLevel` | string | required, non-blank |
+| `location` | string | required, non-blank |
+| `weeksAvailable` | integer | optional (bonus), 1–52 |
+
+```bash
+curl -X POST http://localhost:3003/career/analyze -H "Content-Type: application/json" -d '{
+  "targetRole": "Backend Developer",
+  "currentSkills": ["JavaScript", "Node.js", "Express", "MongoDB"],
+  "experienceLevel": "Fresher",
+  "location": "India"
+}'
+```
+
+**200 OK** — a single `response` string with these sections:
+
+1. Current market requirements (from search)
+2. Your existing strengths
+3. Skill gaps and priorities (High / Medium / Low)
+4. N-week learning roadmap
+5. Project recommendations
+6. Sources — URLs actually retrieved through search
+
+**400** — e.g. missing `targetRole`, `currentSkills` not a string array, malformed JSON.
+**502** — Gemini/agent failure, run ended without a final text answer, or empty answer.
+
+## Acceptance tests (`./scripts/smoke.sh`)
+
+| Scenario | Expected behaviour |
+| --- | --- |
+| Frontend role, React skills | Frontend-specific roadmap |
+| Backend role, Node.js skills | Backend-specific roadmap |
+| AI Engineer, no AI skills | Beginner-friendly plan |
+| Different target location (Berlin) | Location-relevant research |
+| Search failure (`TAVILY_API_KEY=invalid`) | Clear disclosure that requirements could not be verified, or 502 |
+| Missing target role | HTTP 400 |
+| Bonus: `weeksAvailable: 8` | 8-week roadmap |
+
+Verify tool execution in the server terminal, e.g.:
+
+```
+[tool:start] tavily_search input={"query":"Backend Developer fresher job requirements India 2026"}
+[tool:end]   output={"query":"...","results":[{"url":"https://...
+[trace] ai -> tool_call tavily_search({"query":"..."})
+```
+
+## Offline tests (`npm test`)
+
+The real `createAgent` loop runs with a scripted chat model and a fake `tavily_search` tool:
+the tool is actually executed and logged, its result reaches the model, a search error is passed
+through for disclosure, and the API returns 400 / 200 / 502 correctly.
+
+## Screenshots
+
+Add Postman/terminal screenshots of the smoke tests and tool logs to `screenshots/`
+(no API keys visible).
