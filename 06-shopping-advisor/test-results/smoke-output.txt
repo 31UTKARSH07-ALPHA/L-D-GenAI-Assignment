@@ -1,0 +1,36 @@
+=== What is the price of the MacBook Air?
+{"response":"Store price for the MacBook Air: INR 90,000 (16 GB RAM, currently in stock with 3 units available)."}
+HTTP 200
+
+=== Which laptops do you have under or equal to INR 60,000?
+{"response":"We have the following laptops under or equal to INR 60,000 in our store:\n\n- **Lenovo IdeaPad**: INR 45,000 | 8 GB RAM | In Stock (8 units)\n- **ASUS Vivobook**: INR 55,000 | 16 GB RAM | In Stock (5 units)\n- **Dell Inspiron**: INR 60,000 | 16 GB RAM | Currently Out of Stock\n\nRecommendation: If you need 16 GB RAM, the **ASUS Vivobook** at INR 55,000 is our top in-stock recommendation within your budget."}
+HTTP 200
+
+=== Is the Dell Inspiron available?
+{"response":"The Dell Inspiron is currently out of stock in our store."}
+HTTP 200
+
+=== Recommend an available laptop with 16GB RAM within INR 60,000.
+{"response":"**Store Facts**\n- ASUS Vivobook: INR 55,000, 16GB RAM, 5 units in stock (Available).\n- Dell Inspiron: INR 60,000, 16GB RAM, Currently out of stock (0 units).\n\n**Recommendation**\nI recommend the **ASUS Vivobook**. It meets your 16GB RAM requirement, fits comfortably within your INR 60,000 budget at INR 55,000, and is currently in stock and ready for purchase."}
+HTTP 200
+
+=== Compare the ASUS Vivobook price in your store with current online prices.
+{"response":"- Store price: INR 55,000 (16GB RAM, in stock)\n- External online prices: Online retail listings for various ASUS Vivobook models and configurations range broadly, with basic configurations starting from around INR 30,990 to INR 62,990, and premium OLED / newer processor variants ranging from INR 75,990 to upwards of INR 1,28,990 (Sources: [Tech Stories India](https://techstoriesindia.com/asus-vivobook-s-14-oled-m5406wa-pp962ws-price-specs-amazon-india), [Digital Terminal](https://digitalterminal.in/amp/story/device/asus-zenbook-and-vivobook-series-now-available-online-and-across-retail-stores-in-india), [Indian Express](https://indianexpress.com/article/technology/laptops/asus-vivobook-zenbook-gaming-v16-laptop-launch-price-9833862/lite), [ASUS India](https://www.asus.com/in/content/eshop-everyday-laptops), [CashKr](https://www.cashkr.com/articles/asus-zenbook-and-vivobook-price-in-india)).\n\nNote: Online listings cover a wide variety of specific model series, processors, and display types (such as OLED panels), so exact like-for-like comparisons cannot be guaranteed.\n\nRecommendation: Our store price of INR 55,000 sits comfortably in the mid-range of the broader Vivobook market lineup and is currently in stock."}
+HTTP 200
+
+=== I need a laptop and accessories within INR 60,000 in total. What can I buy?
+{"response":"Store Products & Availability:\n- Laptops:\n  - Lenovo IdeaPad (8 GB RAM, INR 45,000) - In stock\n  - ASUS Vivobook (16 GB RAM, INR 55,000) - In stock\n  - Dell Inspiron (16 GB RAM, INR 60,000) - Out of stock (cannot be purchased)\n- Accessories:\n  - Logitech Mouse (INR 1,500) - In stock\n  - Mechanical Keyboard (INR 3,500) - In stock\n\nAvailable Bundle Options within your INR 60,000 budget:\n1. Lenovo IdeaPad + Logitech Mouse + Mechanical Keyboard: INR 50,000 total (All items in stock). Leaves INR 10,000 to spare.\n2. ASUS Vivobook + Logitech Mouse: INR 56,500 total (All items in stock). Leaves INR 3,500 to spare. (Note: ASUS Vivobook + Mechanical Keyboard totals INR 58,500, which also fits).\n\nRecommendation:\nIf multitasking and 16 GB RAM are priorities, go with the ASUS Vivobook and Logitech Mouse bundle for INR 56,500. If you prefer having both accessories and want to save more, choose the Lenovo IdeaPad bundled with both the Logitech Mouse and Mechanical Keyboard for INR 50,000."}
+HTTP 200
+
+=== What is an operating system?
+{"response":"An operating system (OS) is the foundational software that manages a computer's hardware and software resources, providing common services for computer programs. It acts as an intermediary between the user or applications and the computer hardware. \n\nKey functions of an operating system include:\n- **Process Management:** Allocating CPU time to various running applications.\n- **Memory Management:** Keeping track of and controlling the computer's primary memory (RAM).\n- **File System Management:** Organizing, storing, and retrieving files on storage drives.\n- **Device Management:** Using device drivers to communicate with hardware peripherals like keyboards, mice, displays, and printers.\n- **Security & Access Control:** Protecting system data and user resources through authentication and authorization.\n\nCommon examples include Microsoft Windows, macOS, Linux, Android, and iOS."}
+HTTP 200
+
+=== I am a software engineering student looking for a laptop within 60000 with at least 16GB RAM. What should I buy from your store?
+{"response":"Store facts:\n- ASUS Vivobook: INR 55,000, 16GB RAM, in stock (5 units available).\n- Dell Inspiron: INR 60,000, 16GB RAM, currently out of stock.\n\nRecommendation:\nThe ASUS Vivobook is the best choice for you. It fits comfortably within your INR 60,000 budget at INR 55,000, meets your 16GB RAM requirement, and is currently in stock and ready to purchase. (The Dell Inspiron also matches your specs and budget, but it is currently out of stock.)"}
+HTTP 200
+
+=== Empty prompt (expect 400)
+{"error":"Invalid request","details":["prompt: prompt must not be empty"]}
+HTTP 400
+

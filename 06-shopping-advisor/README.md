@@ -100,6 +100,16 @@ RAM parsing, product lookup (exact/partial/ambiguous/unknown), zero stock, inclu
 RAM, accessories without RAM, bundle totals; tool schemas with valid/invalid args; agent runs proving
 internal-only queries skip Tavily, comparisons use both, direct answers use none; API 400 / 200 / 502.
 
+## Live test results
+
+Recorded with `gemini-2.5-flash` on a free-tier key (`SMOKE_DELAY=22 ./scripts/smoke.sh`):
+
+- [`test-results/smoke-output.txt`](test-results/smoke-output.txt) — MacBook Air INR 90,000; three laptops ≤ INR 60,000 with Dell out of stock; Dell unavailable; ASUS Vivobook recommended; comparison used `search_product` + Tavily with labelled store vs online prices, a like-for-like caveat and 5/5 verified source URLs; laptop + accessories used `filter_products` ×2 and `calculate_bundle_price`; 'What is an operating system?' used no tools; empty prompt → HTTP 400.
+- [`test-results/server-log.txt`](test-results/server-log.txt) — server terminal log for the same run.
+
+Free-tier Gemini keys allow ~15 requests/minute; set `SMOKE_DELAY` (seconds between requests) to avoid
+`429` rate-limit errors, which the API correctly reports as `502`.
+
 ## Screenshots
 
 Add screenshots of responses and tool logs to `screenshots/` (no API keys visible).
