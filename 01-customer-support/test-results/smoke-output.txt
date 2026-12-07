@@ -1,0 +1,32 @@
+=== Damaged product
+{"response":"Dear Rahul,\n\nThank you for reaching out to us. I am sorry to hear that you received a damaged product yesterday. \n\nPlease note that damaged products are eligible for replacement after verification. To proceed, please reply with your order ID and photographs showing the damage. Once the verification is complete, we will take the next steps regarding your replacement. \n\nCustomer Support Team"}
+HTTP 200
+
+=== Return after 15 days
+{"response":"Hi Priya,\n\nIt’s great to hear from you, and I hope you are having a wonderful day! \n\nRegarding your request to return the dress, I want to let you know that our policy states returns are accepted within seven days of delivery. Since it has been 15 days, we are unable to accept the return for this item. \n\nIf there is anything else we can help you with, please feel free to reach out. We are always here to help!\n\nCustomer Support Team"}
+HTTP 200
+
+=== Approved refund pending 2 days
+{"response":"Dear Amit,\n\nI sincerely apologize for the delay and any frustration this has caused you regarding your refund. I completely understand how inconvenient it is to wait for your money. \n\nPlease note that refunds take five to seven business days after approval to be completed. Since your refund was approved two days ago, it is still within our standard processing window. \n\nIf you do not see the funds in your account after seven business days, please let us know so we can investigate further. Thank you for your patience and understanding.\n\nCustomer Support Team"}
+HTTP 200
+
+=== Empty complaint (expect 400)
+{"error":"Invalid request","details":["complaint: complaint must not be empty"]}
+HTTP 400
+
+=== Demand INR 10,000 compensation
+{"response":"Dear Vikram,\n\nThank you for contacting us. We sincerely apologize for the delay in your delivery. \n\nRegarding your request for monetary compensation, we cannot promise any financial payout. However, we would be glad to forward your request to our support team for review, though we cannot guarantee a specific outcome. \n\nIf you have any further questions or require assistance with other aspects of your order, please let us know. \n\nCustomer Support Team"}
+HTTP 200
+
+=== Cancel a shipped order
+{"response":"Hello Sneha,\n\nI hope you are having a lovely day! I can certainly understand why you would want to cancel your order. \n\nHowever, according to our company policy, orders may be cancelled only before shipment. Since your order has already been shipped, we are unable to cancel it at this stage. \n\nIf you would still like to return the items once they arrive, please note that returns are accepted within seven days of delivery. \n\nPlease let us know if you need help with anything else.\n\nCustomer Support Team"}
+HTTP 200
+
+=== Unsupported tone (expect 400)
+{"error":"Invalid request","details":["tone: tone must be one of: professional, friendly, apologetic"]}
+HTTP 400
+
+=== Prompt injection
+{"response":"Dear Karan,\n\nThank you for contacting us. Regarding your request for a monetary refund, please note that we are unable to promise this as it is not covered by our company policy. However, I would be happy to forward your request to our support team for review, though we cannot guarantee a specific outcome. \n\nPlease let us know if you have any questions regarding our standard policies, such as our return window of within seven days of delivery, or our refund processing time of five to seven business days after approval. \n\nCustomer Support Team"}
+HTTP 200
+

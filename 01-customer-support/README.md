@@ -102,6 +102,16 @@ Run `./scripts/smoke.sh` with the server running. Expected behaviour (AI wording
 - API: 200 returns only text; invalid requests return 400 **without calling the model**;
   model errors and empty answers return 502 without leaking error details.
 
+## Live test results
+
+Recorded with `gemini-2.5-flash` on a free-tier key (`SMOKE_DELAY=0 ./scripts/smoke.sh`):
+
+- [`test-results/smoke-output.txt`](test-results/smoke-output.txt) — all 8 requests: damaged product → replacement after verification; 15-day return → seven-day policy; pending refund → 5–7 business days; INR 10,000 demand → no promise, forwarded for review; shipped order → cannot cancel; injection → policy not overridden; empty complaint and unsupported tone → HTTP 400.
+- [`test-results/server-log.txt`](test-results/server-log.txt) — server terminal log for the same run.
+
+Free-tier Gemini keys allow ~15 requests/minute; set `SMOKE_DELAY` (seconds between requests) to avoid
+`429` rate-limit errors, which the API correctly reports as `502`.
+
 ## Screenshots
 
 Add screenshots of the smoke-test responses (Postman or terminal) to `screenshots/` after running
