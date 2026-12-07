@@ -100,3 +100,11 @@ test('API: 400 for missing targetRole (no agent call), 502 for failures/empty, 2
   assert.equal((await post('/career/analyze', profile)).status, 502);
   await close();
 });
+
+test('URL check flags links that were not in the search results', async () => {
+  const { verifyCitedUrls } = await import('../src/urlCheck.js');
+  const tool = [JSON.stringify({ results: [{ url: 'https://example.com/job/' }] })];
+  assert.deepEqual(verifyCitedUrls('See https://example.com/job. and https://made-up.dev/x', tool), {
+    cited: 2, verified: 1, unverified: ['https://made-up.dev/x'],
+  });
+});
