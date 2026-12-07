@@ -1,0 +1,102 @@
+# Assignment 04 — AI University Helpdesk Agent
+
+A helpdesk agent that answers questions about university deadlines, attendance and policies by
+**retrieving internal records through a custom LangChain tool** instead of guessing.
+Built with `createAgent()`, Gemini (`ChatGoogle`), Zod and Express. No Tavily or web search.
+
+## How it works
+
+```
+POST /helpdesk/chat {prompt}
+  └─► Zod validation (400 if invalid)
+  └─► agent.invoke ──► Gemini decides to call get_university_information({ topic })
+                         └─► LangChain runs our JS lookup on the server (logged)
+                    ◄── tool result { found, topic, information } / not-found
+      Gemini applies the rule to the question (may call the tool several times)
+  └─► final AI text only ──► { "response": "..." }
+```
+
+### The custom tool
+
+| Name | Input (Zod) | Output |
+| --- | --- | --- |
+| `get_university_information` | `{ topic: string }` (trimmed, 1–60 chars) | `{ found: true, topic, information }` or `{ found: false, requestedTopic, message, availableTopics }` |
+
+- `src/universityLookup.js` is plain JavaScript: case/whitespace normalisation, aliases
+  (`exams` → `examination`, `fee` → `fees`, …) and plural/contained matching. Unknown topics return a
+  not-found result — it never invents data.
+- The system prompt lists only **topic names**, not the policy text, so answers must come from the tool.
+  Changing `src/data/universityInformation.js` changes the answers without retraining anything.
+- Every execution is logged: `[tool] get_university_information topic="fees" -> found "fees"`, followed by
+  a full message trace.
+- Rules prevent inventing consequences of low attendance or guaranteeing scholarships.
+
+## Project structure
+
+```
+src/
+  data/universityInformation.js  fictional starter data
+  universityLookup.js            deterministic lookup (no AI)
+  universityTool.js              tool() wrapper: name, description, Zod schema, logging
+  prompt.js / agent.js           instructions + createAgent
+  helpdeskService.js             agent.invoke, trace logging, final-text extraction
+  agentUtils.js                  trace + final message helpers
+  validation.js, app.js, server.js, config.js, llm.js, errors.js
+test/                            offline tests (scripted model drives the real agent loop)
+scripts/smoke.sh                 acceptance-test prompts
+```
+
+## Setup and run
+
+```bash
+npm install
+cp .env.example .env     # add GOOGLE_API_KEY and GEMINI_MODEL (no Tavily key needed)
+npm start                # http://localhost:3004
+npm test
+./scripts/smoke.sh
+```
+
+## API
+
+### `POST /helpdesk/chat`
+
+| Field | Type | Rules |
+| --- | --- | --- |
+| `prompt` | string | required, non-blank, ≤ 1000 chars |
+
+```bash
+curl -X POST http://localhost:3004/helpdesk/chat -H "Content-Type: application/json" \
+  -d '{"prompt":"What happens if my attendance is 70%?"}'
+```
+
+**200** `{"response":"The university requires at least 75% attendance. Your attendance of 70% is below the threshold. Contact academic administration for guidance."}`
+**400** `{"error":"Invalid request","details":["prompt: prompt must not be empty"]}`
+**502** `{"error":"The helpdesk assistant is unavailable right now. Please try again later."}`
+
+## Acceptance tests (`./scripts/smoke.sh`)
+
+| Prompt | Expected behaviour | Tool call(s) |
+| --- | --- | --- |
+| Can I enter the library at 9 PM? | Yes — within 8 AM–10 PM | `library` |
+| When must I pay fees? | December 5 | `fees` |
+| Is 70% attendance enough? | No — below the 75% minimum | `attendance` |
+| When are exams and fees due? | Exams Dec 15, fees Dec 5 | `examination` + `fees` |
+| What is the hostel Wi-Fi password? | Not available in university records | not found |
+| Guaranteed scholarship with 9.2 CGPA? | Eligible to apply, not guaranteed | `scholarship` |
+
+Example terminal log:
+```
+[tool] get_university_information topic="examination" -> found "examination"
+[tool] get_university_information topic="fees" -> found "fees"
+[trace] ai -> tool_call get_university_information({"topic":"examination"})
+```
+
+## Offline tests (`npm test`)
+
+Lookup normalisation/aliases/not-found; tool metadata, `tool.invoke` with valid and invalid arguments;
+the prompt does not leak policy text; a scripted model drives the real agent through a two-topic question
+(both tools executed and logged); API 400 / 200 / 502.
+
+## Screenshots
+
+Add screenshots of responses and tool logs to `screenshots/` (no API keys visible).
