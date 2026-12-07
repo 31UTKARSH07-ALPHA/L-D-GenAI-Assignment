@@ -131,5 +131,17 @@ Free-tier Gemini keys allow ~15 requests/minute and each agent request makes sev
 
 ## Screenshots
 
-Add Postman/terminal screenshots of the smoke tests and tool logs to `screenshots/`
-(no API keys visible).
+Captured from a real Terminal session against the running server (`npm start`) with a live Gemini key.
+Each image shows the request, the HTTP status and the response; `server-*` images show the server
+terminal with actual tool-execution logs. No API keys are visible.
+
+- [`01-frontend-react.png`](screenshots/01-frontend-react.png)
+- [`02-backend-nodejs.png`](screenshots/02-backend-nodejs.png)
+- [`03-server-tavily-tool-logs.png`](screenshots/03-server-tavily-tool-logs.png)
+- [`04-ai-engineer-beginner.png`](screenshots/04-ai-engineer-beginner.png)
+- [`05-berlin-location.png`](screenshots/05-berlin-location.png)
+- [`06-missing-role-400.png`](screenshots/06-missing-role-400.png)
+- [`07-bonus-8-weeks.png`](screenshots/07-bonus-8-weeks.png)
+- [`08-server-tool-logs-all.png`](screenshots/08-server-tool-logs-all.png)
+- [`09-search-failure-disclosed.png`](screenshots/09-search-failure-disclosed.png)
+- [`10-server-search-failure-401.png`](screenshots/10-server-search-failure-401.png)
